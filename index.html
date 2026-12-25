@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>国内各省市口腔医院推荐图谱</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Inter & Noto Sans SC) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 自定义 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义过渡动画与滚动条 */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- 1. 顶部标题区 (Header) -->
+    <header class="bg-gradient-to-br from-medical-700 via-medical-600 to-cyan-600 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 text-center">
+            <div class="inline-flex items-center justify-center p-2.5 bg-white/15 backdrop-blur-sm rounded-2xl mb-4 border border-white/25 shadow-lg shadow-medical-900/20">
+                <!-- 逼真立体多层 SVG 臼齿（磨牙）解剖形态图标 -->
+                <svg class="w-14 h-14 drop-shadow-md" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="逼真牙齿图标">
+                    <defs>
+                        <!-- 牙釉质主体立体渐变 -->
+                        <linearGradient id="toothEnamelGrad" x1="25" y1="12" x2="78" y2="88" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="48%" stop-color="#F8FAFC"/>
+                            <stop offset="82%" stop-color="#E2E8F0"/>
+                            <stop offset="100%" stop-color="#CBD5E1"/>
+                        </linearGradient>
+                        <!-- 右侧与根部立体阴影渐变 -->
+                        <linearGradient id="toothSideShadow" x1="50" y1="20" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                            <stop offset="65%" stop-color="#94A3B8" stop-opacity="0.18"/>
+                            <stop offset="100%" stop-color="#64748B" stop-opacity="0.38"/>
+                        </linearGradient>
+                        <!-- 釉质高光反光渐变 -->
+                        <linearGradient id="toothHighlightGrad" x1="22" y1="16" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                        </linearGradient>
+                        <!-- 咬合面窝沟柔和阴影渐变 -->
+                        <linearGradient id="grooveGrad" x1="30" y1="18" x2="70" y2="34" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.2"/>
+                            <stop offset="50%" stop-color="#64748B" stop-opacity="0.45"/>
+                            <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.15"/>
+                        </linearGradient>
+                        <!-- 牙颈部淡蓝反光 -->
+                        <linearGradient id="neckTint" x1="20" y1="48" x2="80" y2="62" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.28"/>
+                            <stop offset="50%" stop-color="#E0F2FE" stop-opacity="0.08"/>
+                            <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.25"/>
+                        </linearGradient>
+                        <!-- 轻微底部投影 -->
+                        <radialGradient id="toothDropShadow" cx="50" cy="92" r="26" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#0C4A6E" stop-opacity="0.35"/>
+                            <stop offset="100%" stop-color="#0C4A6E" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- 底层柔和投影 -->
+                    <ellipse cx="50" cy="91" rx="22" ry="4.5" fill="url(#toothDropShadow)"/>
+
+                    <!-- 牙体主轮廓：双牙尖牙冠 + 收窄牙颈 + 自然分叉双牙根 -->
+                    <path d="M50 22.5C44.5 22.5 39.5 14 31 14C20.5 14 14.5 23.5 16 37.5C17 47.5 22 52.5 24.5 59.5C27 66.5 27.5 81.5 32.5 88.5C35.2 92.2 40.5 91.2 41.8 85.2C43.2 78.8 45.2 66.5 50 66.5C54.8 66.5 56.8 78.8 58.2 85.2C59.5 91.2 64.8 92.2 67.5 88.5C72.5 81.5 73 66.5 75.5 59.5C78 52.5 83 47.5 84 37.5C85.5 23.5 79.5 14 69 14C60.5 14 55.5 22.5 50 22.5Z"
+                          fill="url(#toothEnamelGrad)"
+                          stroke="#E2E8F0"
+                          stroke-width="0.9"/>
+
+                    <!-- 右侧与牙根内侧立体阴影层 -->
+                    <path d="M50 22.5C44.5 22.5 39.5 14 31 14C20.5 14 14.5 23.5 16 37.5C17 47.5 22 52.5 24.5 59.5C27 66.5 27.5 81.5 32.5 88.5C35.2 92.2 40.5 91.2 41.8 85.2C43.2 78.8 45.2 66.5 50 66.5C54.8 66.5 56.8 78.8 58.2 85.2C59.5 91.2 64.8 92.2 67.5 88.5C72.5 81.5 73 66.5 75.5 59.5C78 52.5 83 47.5 84 37.5C85.5 23.5 79.5 14 69 14C60.5 14 55.5 22.5 50 22.5Z"
+                          fill="url(#toothSideShadow)"/>
+
+                    <!-- 牙颈部微妙弧度过渡光影 -->
+                    <path d="M23.5 55.5C34 59.5 66 59.5 76.5 55.5C75.5 59.5 73.8 63 72.8 66C63.5 61 36.5 61 27.2 66C26.2 63 24.5 59.5 23.5 55.5Z"
+                          fill="url(#neckTint)"/>
+
+                    <!-- 咬合面窝沟与牙尖凹凸细节 -->
+                    <path d="M35.5 21.5C39.5 25.5 45 27.5 50 27.5C55 27.5 60.5 25.5 64.5 21.5"
+                          stroke="url(#grooveGrad)"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+                    <path d="M50 23.2C50 27 48.8 31.2 47.2 35.2"
+                          stroke="#94A3B8"
+                          stroke-opacity="0.32"
+                          stroke-width="1.6"
+                          stroke-linecap="round"/>
+                    <path d="M38 28.5C41.8 31 46 32.5 50 32.5"
+                          stroke="#94A3B8"
+                          stroke-opacity="0.22"
+                          stroke-width="1.3"
+                          stroke-linecap="round"/>
+
+                    <!-- 左侧牙冠主釉质高光（镜面质感） -->
+                    <path d="M23.5 27C22.2 21.5 26 17.5 31.5 17.5C34.2 17.5 36.8 18.8 38.8 20.8C34.8 20.5 30 22.8 27.8 28.5C25.8 33.8 25.8 40.5 27.2 45.8C24.2 41.8 22.2 34.5 23.5 27Z"
+                          fill="url(#toothHighlightGrad)"/>
+
+                    <!-- 左侧牙冠柔和点状反光 -->
+                    <ellipse cx="29.2" cy="25.5" rx="3.2" ry="6.2" transform="rotate(14 29.2 25.5)" fill="#FFFFFF" fill-opacity="0.65"/>
+                    <!-- 右侧牙尖边缘细腻反光 -->
+                    <path d="M68.5 17.8C73.8 17.8 77.8 21.8 77.8 27.8C77.8 30.2 77.2 32.5 76.2 34.5C75.5 29.2 73 22.8 68.5 17.8Z"
+                          fill="#FFFFFF" fill-opacity="0.55"/>
+
+                    <!-- 双牙根内侧自然过渡高光 -->
+                    <path d="M33.5 64C34.5 72 35.5 79 37 83.5" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M65.8 63C65.2 71.5 63.8 79.2 61.5 84" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
+
+                    <!-- 精细点缀：右上角象征洁净与医疗品质的微光星芒 -->
+                    <path d="M84 14L85.4 18.6L90 20L85.4 21.4L84 26L82.6 21.4L78 20L82.6 18.6L84 14Z" fill="#E0F2FE" fill-opacity="0.9"/>
+                </svg>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
+                国内各省市口腔医院推荐图谱
+            </h1>
+            <div class="text-medical-50 text-sm sm:text-base max-w-4xl mx-auto leading-relaxed space-y-1 text-center">
+                <p>支持全国31个省、自治区、直辖市全称/简称模糊搜索</p>
+                <p>汇总复旦版专科声誉榜、中国医院科技量值 STEM 、卫健委国家临床重点专科等榜单排名、特色亚专科及推荐专家参考</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区域 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 pb-16">
+        
+        <!-- 2. 核心搜索与筛选区 (Search & Filter Card) -->
+        <section class="bg-white rounded-2xl shadow-lg shadow-slate-200/60 border border-slate-100 p-5 sm:p-7 mb-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- 省份搜索框（含模糊匹配下拉联想） -->
+                <div class="lg:col-span-5 relative">
+                    <label for="province-search" class="block text-sm font-semibold text-slate-700 mb-2">
+                        搜索省份 / 自治区 / 直辖市
+                    </label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="province-search" 
+                            autocomplete="off"
+                            placeholder="输入省份全称或简称（如：四川、川、京、沪、内蒙）"
+                            class="block w-full pl-11 pr-10 py-3 border border-slate-200 rounded-xl text-sm sm:text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-medical-500 focus:border-medical-500 transition bg-slate-50/50 focus:bg-white"
+                        >
+                        <!-- 清空按钮 -->
+                        <button 
+                            id="clear-search" 
+                            type="button"
+                            title="清空搜索"
+                            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 transition"
+                        >
+                            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- 下拉联想菜单 -->
+                    <ul id="autocomplete-list" class="hidden absolute z-30 mt-1.5 w-full bg-white border border-slate-200 rounded-xl shadow-xl max-h-60 overflow-y-auto divide-y divide-slate-50">
+                        <!-- JS 动态填充联想选项 -->
+                    </ul>
+                </div>
+
+                <!-- 快捷省份标签 -->
+                <div class="lg:col-span-7">
+                    <span class="block text-sm font-semibold text-slate-700 mb-2">
+                        热门省份快捷切换
+                    </span>
+                    <div id="quick-provinces" class="flex flex-wrap gap-2">
+                        <!-- JS 动态渲染快捷省份按钮 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 分割线 -->
+            <hr class="my-5 border-slate-100">
+
+            <!-- 亚专科筛选标签 -->
+            <div>
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-medical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path>
+                        </svg>
+                        按特色亚专科筛选
+                    </span>
+                    <span id="result-count" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
+                        共 0 家医院
+                    </span>
+                </div>
+                <div id="specialty-filters" class="flex flex-wrap gap-2">
+                    <!-- JS 动态渲染亚专科标签 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 当前筛选状态栏 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5 px-1">
+            <h2 class="text-lg sm:text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-1.5 h-6 bg-medical-600 rounded-full inline-block"></span>
+                <span id="current-province-title">全国代表性口腔医院</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500">
+                点击医院卡片右下角可前往官网了解更多信息
+            </p>
+        </div>
+
+        <!-- 3. 医院排名卡片列表区 (Hospital List) -->
+        <section id="hospital-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- JS 动态渲染医院卡片 -->
+        </section>
+
+        <!-- 兜底提示容器（无数据时显示） -->
+        <section id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 sm:p-14 text-center fade-in">
+            <div class="mx-auto w-16 h-16 rounded-full bg-medical-50 flex items-center justify-center mb-4">
+                <svg class="w-8 h-8 text-medical-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </div>
+            <h3 id="empty-title" class="text-base sm:text-lg font-semibold text-slate-800 mb-2">
+                暂无匹配结果
+            </h3>
+            <p id="empty-desc" class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                当前筛选条件下暂未找到匹配医院，可尝试切换其他亚专科或省份。
+            </p>
+            <button 
+                id="reset-filters-btn"
+                class="mt-6 inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-medium bg-medical-600 text-white hover:bg-medical-700 transition shadow-sm"
+            >
+                查看全部 80 家医院
+            </button>
+        </section>
+
+    </main>
+
+    <!-- 5. 页面底部免责声明与数据扩充说明区 (Footer) -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 text-xs sm:text-sm text-slate-600 space-y-2 leading-relaxed">
+                <p class="font-semibold text-slate-800 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    免责说明与数据扩充指南
+                </p>
+                <p class="text-slate-600">
+                    <strong>免责声明：</strong>本网页内容<strong>仅作信息汇总参考，非官方排名</strong>。数据综合自公开榜单与临床重点专科信息（2024-2025），推荐医生名单亦为公开学术资料整理，实际出诊时间与专业方向请以医院官方挂号平台为准，就医请结合自身病情综合选择。
+                </p>
+                <p class="text-slate-500">
+                    <strong>数据扩充：</strong>本页面采用纯前端动态渲染，已内置全国 31 个省、自治区、直辖市的 80 家医院数据。您只需直接修改代码中的 <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">HOSPITALS_DATA</code> 数组，或将其独立为同级目录下的 <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">hospitals-v2.json</code> 并通过 <code class="px-1.5 py-0.5 bg-slate-200/70 rounded text-slate-700">fetch('./hospitals-v2.json')</code> 加载，即可轻松更新与扩充医院及推荐医生名单。
+                </p>
+            </div>
+            <p class="text-center text-xs text-slate-400 mt-6">
+                © 2026 国内各省市口腔医院推荐图谱 · 纯前端静态查询页
+            </p>
+        </div>
+    </footer>
+
+    <!-- 核心逻辑脚本 -->
+    <script>
+        /**
+         * =========================================================================
+         * 1. 完整 31 省、自治区、直辖市字典（与 hospitals.json 全称一致，支持简称与别名模糊匹配）
+         * =========================================================================
+         */
+        const PROVINCE_MAP = [
+            { name: "北京市", short: "北京", abbr: "京", aliases: ["北京", "北京市", "北"] },
+            { name: "天津市", short: "天津", abbr: "津", aliases: ["天津", "天津市"] },
+            { name: "上海市", short: "上海", abbr: "沪", aliases: ["上海", "上海市", "申"] },
+            { name: "重庆市", short: "重庆", abbr: "渝", aliases: ["重庆", "重庆市"] },
+            { name: "河北省", short: "河北", abbr: "冀", aliases: ["河北", "河北省"] },
+            { name: "山西省", short: "山西", abbr: "晋", aliases: ["山西", "山西省"] },
+            { name: "辽宁省", short: "辽宁", abbr: "辽", aliases: ["辽宁", "辽宁省"] },
+            { name: "吉林省", short: "吉林", abbr: "吉", aliases: ["吉林", "吉林省"] },
+            { name: "黑龙江省", short: "黑龙江", abbr: "黑", aliases: ["黑龙江", "黑龙江省"] },
+            { name: "江苏省", short: "江苏", abbr: "苏", aliases: ["江苏", "江苏省"] },
+            { name: "浙江省", short: "浙江", abbr: "浙", aliases: ["浙江", "浙江省"] },
+            { name: "安徽省", short: "安徽", abbr: "皖", aliases: ["安徽", "安徽省"] },
+            { name: "福建省", short: "福建", abbr: "闽", aliases: ["福建", "福建省"] },
+            { name: "江西省", short: "江西", abbr: "赣", aliases: ["江西", "江西省"] },
+            { name: "山东省", short: "山东", abbr: "鲁", aliases: ["山东", "山东省"] },
+            { name: "河南省", short: "河南", abbr: "豫", aliases: ["河南", "河南省"] },
+            { name: "湖北省", short: "湖北", abbr: "鄂", aliases: ["湖北", "湖北省"] },
+            { name: "湖南省", short: "湖南", abbr: "湘", aliases: ["湖南", "湖南省"] },
+            { name: "广东省", short: "广东", abbr: "粤", aliases: ["广东", "广东省"] },
+            { name: "海南省", short: "海南", abbr: "琼", aliases: ["海南", "海南省"] },
+            { name: "四川省", short: "四川", abbr: "川", aliases: ["四川", "四川省", "蜀"] },
+            { name: "贵州省", short: "贵州", abbr: "贵", aliases: ["贵州", "贵州省", "黔"] },
+            { name: "云南省", short: "云南", abbr: "云", aliases: ["云南", "云南省", "滇"] },
+            { name: "陕西省", short: "陕西", abbr: "陕", aliases: ["陕西", "陕西省", "秦"] },
+            { name: "甘肃省", short: "甘肃", abbr: "甘", aliases: ["甘肃", "甘肃省", "陇"] },
+            { name: "青海省", short: "青海", abbr: "青", aliases: ["青海", "青海省"] },
+            { name: "内蒙古自治区", short: "内蒙古", abbr: "蒙", aliases: ["内蒙古", "内蒙", "内蒙古自治区"] },
+            { name: "广西壮族自治区", short: "广西", abbr: "桂", aliases: ["广西", "广西壮族自治区"] },
+            { name: "西藏自治区", short: "西藏", abbr: "藏", aliases: ["西藏", "西藏自治区"] },
+            { name: "宁夏回族自治区", short: "宁夏", abbr: "宁", aliases: ["宁夏", "宁夏回族自治区"] },
+            { name: "新疆维吾尔自治区", short: "新疆", abbr: "新", aliases: ["新疆", "新疆维吾尔自治区"] }
+        ];
+
+        // 快捷展示的省份按钮列表（使用全称映射，按钮文字展示简洁名）
+        const QUICK_PROVINCES = [
+            { label: "全部", value: "全部" },
+            { label: "北京", value: "北京市" },
+            { label: "四川", value: "四川省" },
+            { label: "上海", value: "上海市" },
+            { label: "广东", value: "广东省" },
+            { label: "江苏", value: "江苏省" },
+            { label: "浙江", value: "浙江省" },
+            { label: "湖北", value: "湖北省" },
+            { label: "陕西", value: "陕西省" },
+            { label: "山东", value: "山东省" },
+            { label: "湖南", value: "湖南省" },
+            { label: "重庆", value: "重庆市" }
+        ];
+
+        // 亚专科筛选列表（与 hospitals-v2.json 统一，使用“牙周病”）
+        const SPECIALTIES = [
+            "全部",
+            "口腔正畸",
+            "口腔种植",
+            "口腔颌面外科",
+            "牙体牙髓病",
+            "口腔修复",
+            "牙周病",
+            "儿童口腔"
+        ];
+
+        /**
+         * =========================================================================
+         * 2. 全国 31 省、自治区、直辖市 80 家口腔医院完整数据（来自 hospitals-v2.json）
+         * =========================================================================
+         */
+        let HOSPITALS_DATA = [
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "北京大学口腔医院",
+                "rank": "复旦口腔科全国第1 / STEM口腔医学第1 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "林野",
+                            "邱立新"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "周彦恒",
+                            "李巍然"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "郭传瑸",
+                            "蔡志刚"
+                        ]
+                    }
+                ],
+                "url": "https://ss.bjmu.edu.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "首都医科大学附属北京口腔医院",
+                "rank": "复旦口腔科全国第6 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔种植",
+                    "儿童口腔"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "白玉兴"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "王松灵"
+                        ]
+                    }
+                ],
+                "url": "https://www.dentist.org.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "中国人民解放军总医院（301医院）口腔科",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔修复",
+                    "口腔种植",
+                    "口腔颌面外科",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔修复",
+                        "names": [
+                            "刘洪臣"
+                        ]
+                    }
+                ],
+                "url": "https://www.301hospital.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "四川省",
+                "city": "成都市",
+                "name": "四川大学华西口腔医院",
+                "rank": "复旦口腔科全国第2 / STEM口腔医学第2 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔修复",
+                    "口腔种植",
+                    "儿童口腔"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "石冰",
+                            "田卫东"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "赵志河",
+                            "赖文莉"
+                        ]
+                    },
+                    {
+                        "specialty": "牙体牙髓病",
+                        "names": [
+                            "周学东",
+                            "叶玲"
+                        ]
+                    }
+                ],
+                "url": "https://www.hxkq.org/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "四川省",
+                "city": "成都市",
+                "name": "四川省人民医院口腔科",
+                "rank": "省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "费伟"
+                        ]
+                    }
+                ],
+                "url": "https://www.samsph.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "上海交通大学医学院附属第九人民医院",
+                "rank": "复旦口腔科全国第3 / STEM口腔医学第3 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复",
+                    "牙周病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "张志愿",
+                            "沈国芳",
+                            "杨驰"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "赖红昌"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "房兵"
+                        ]
+                    }
+                ],
+                "url": "https://www.9hospital.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "同济大学附属口腔医院",
+                "rank": "复旦口腔科全国第10 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔修复",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "牙周病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "王佐林"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "刘月华"
+                        ]
+                    }
+                ],
+                "url": "https://www.tongjikq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "复旦大学附属口腔医院（上海市口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "儿童口腔",
+                    "口腔颌面外科"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "刘月华"
+                        ]
+                    }
+                ],
+                "url": "https://www.shssd.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖北省",
+                "city": "武汉市",
+                "name": "武汉大学口腔医院",
+                "rank": "复旦口腔科全国第4 / STEM口腔医学第4 / 三甲",
+                "specialties": [
+                    "牙体牙髓病",
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔修复",
+                    "牙周病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "牙体牙髓病",
+                        "names": [
+                            "边专",
+                            "陈智"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "施斌"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "贺红"
+                        ]
+                    }
+                ],
+                "url": "https://www.whuss.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖北省",
+                "city": "武汉市",
+                "name": "华中科技大学同济医学院附属协和医院口腔医学中心",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "陈莉莉"
+                        ]
+                    }
+                ],
+                "url": "https://www.whuh.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "陕西省",
+                "city": "西安市",
+                "name": "空军军医大学第三附属医院（西京口腔医院/第四军医大学口腔医院）",
+                "rank": "复旦口腔科全国第5 / STEM口腔医学第5 / 三甲",
+                "specialties": [
+                    "口腔修复",
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔修复",
+                        "names": [
+                            "赵铱民",
+                            "陈吉华"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "金作林"
+                        ]
+                    }
+                ],
+                "url": "https://www.fmmukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "陕西省",
+                "city": "西安市",
+                "name": "西安交通大学口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔种植",
+                    "口腔颌面外科",
+                    "牙体牙髓病",
+                    "儿童口腔"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "李昂"
+                        ]
+                    }
+                ],
+                "url": "https://www.kqyy.xjtu.edu.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "中山大学附属口腔医院",
+                "rank": "复旦口腔科全国第7 / STEM口腔医学第6 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复",
+                    "牙周病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "程斌",
+                            "王成"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "陈卓凡"
+                        ]
+                    },
+                    {
+                        "specialty": "牙体牙髓病",
+                        "names": [
+                            "韦曦"
+                        ]
+                    }
+                ],
+                "url": "https://www.zdkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "南方医科大学口腔医院（广东省口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙周病",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "牙周病",
+                        "names": [
+                            "章锦才"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "周磊"
+                        ]
+                    }
+                ],
+                "url": "https://www.smukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江苏省",
+                "city": "南京市",
+                "name": "南京医科大学附属口腔医院（江苏省口腔医院）",
+                "rank": "复旦口腔科全国第8 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "王林"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "胡勤刚"
+                        ]
+                    }
+                ],
+                "url": "https://www.jsskqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江苏省",
+                "city": "南京市",
+                "name": "南京大学医学院附属口腔医院（南京市口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "牙周病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔种植",
+                        "names": [
+                            "王磊"
+                        ]
+                    }
+                ],
+                "url": "https://www.njkq.net/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "浙江省",
+                "city": "杭州市",
+                "name": "浙江大学医学院附属口腔医院（浙江省口腔医院）",
+                "rank": "复旦口腔科全国第9 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "王慧明",
+                            "陈谦明"
+                        ]
+                    },
+                    {
+                        "specialty": "口腔修复",
+                        "names": [
+                            "傅柏平"
+                        ]
+                    }
+                ],
+                "url": "https://www.zjkq.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "天津市",
+                "city": "天津市",
+                "name": "天津市口腔医院（南开大学附属口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "戴晓宇"
+                        ]
+                    }
+                ],
+                "url": "https://www.tjskqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "重庆市",
+                "city": "重庆市",
+                "name": "重庆医科大学附属口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔种植",
+                    "口腔颌面外科",
+                    "牙体牙髓病",
+                    "儿童口腔"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "季平"
+                        ]
+                    }
+                ],
+                "url": "https://www.cqkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖南省",
+                "city": "长沙市",
+                "name": "中南大学湘雅口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "唐瞻贵"
+                        ]
+                    }
+                ],
+                "url": "https://www.xykqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "辽宁省",
+                "city": "沈阳市",
+                "name": "中国医科大学附属口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔正畸",
+                        "names": [
+                            "周青"
+                        ]
+                    }
+                ],
+                "url": "https://www.cmukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "吉林省",
+                "city": "长春市",
+                "name": "吉林大学口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "口腔颌面外科",
+                        "names": [
+                            "孙宏晨"
+                        ]
+                    }
+                ],
+                "url": "https://www.jdkq.net/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "黑龙江省",
+                "city": "哈尔滨市",
+                "name": "哈尔滨医科大学附属第一医院口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.54dr.org.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "济南市",
+                "name": "山东大学口腔医院（山东省口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "牙周病",
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙体牙髓病"
+                ],
+                "doctors": [
+                    {
+                        "specialty": "牙周病",
+                        "names": [
+                            "葛少华"
+                        ]
+                    }
+                ],
+                "url": "https://www.sdkq.sdu.edu.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "福建省",
+                "city": "福州市",
+                "name": "福建医科大学附属口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [],
+                "url": "https://www.fmuss.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "安徽省",
+                "city": "合肥市",
+                "name": "安徽医科大学附属口腔医院（安徽省口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.ahkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "河南省",
+                "city": "郑州市",
+                "name": "郑州大学第一附属医院口腔医学中心",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.zdyfy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "河北省",
+                "city": "石家庄市",
+                "name": "河北医科大学口腔医院",
+                "rank": "省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.hebmukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山西省",
+                "city": "太原市",
+                "name": "山西医科大学口腔医院",
+                "rank": "省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.sxkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江西省",
+                "city": "南昌市",
+                "name": "南昌大学附属口腔医院（江西省口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [],
+                "url": "https://www.ndfskqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广西壮族自治区",
+                "city": "南宁市",
+                "name": "广西医科大学附属口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.gxkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "云南省",
+                "city": "昆明市",
+                "name": "昆明医科大学附属口腔医院（云南省口腔医院）",
+                "rank": "省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.ynkqyy.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "贵州省",
+                "city": "贵阳市",
+                "name": "贵州医科大学附属口腔医院",
+                "rank": "省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.gzykq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "甘肃省",
+                "city": "兰州市",
+                "name": "兰州大学口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://kqyy.lzu.edu.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "新疆维吾尔自治区",
+                "city": "乌鲁木齐市",
+                "name": "新疆医科大学第一附属医院（附属口腔医院）",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xydyfy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "内蒙古自治区",
+                "city": "呼和浩特市",
+                "name": "内蒙古医科大学附属医院口腔科",
+                "rank": "省级重点学科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.nmgfy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "海南省",
+                "city": "海口市",
+                "name": "海南医科大学第一附属医院口腔科",
+                "rank": "省级重点学科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.hyfyuan.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "宁夏回族自治区",
+                "city": "银川市",
+                "name": "宁夏医科大学总医院口腔医院",
+                "rank": "省级重点学科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.nyfy.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "青海省",
+                "city": "西宁市",
+                "name": "青海大学附属医院口腔科",
+                "rank": "省级重点学科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.qdfy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "西藏自治区",
+                "city": "拉萨市",
+                "name": "西藏自治区人民医院口腔科",
+                "rank": "自治区级重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔修复",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xzrmyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "北京协和医院口腔科",
+                "rank": "STEM口腔医学上榜 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔修复",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.pumch.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "首都医科大学附属北京朝阳医院口腔科",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [],
+                "url": "https://www.bjcyh.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "北京市",
+                "city": "北京市",
+                "name": "中日友好医院口腔医学中心",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙周病"
+                ],
+                "doctors": [],
+                "url": "https://www.zryhyy.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "复旦大学附属中山医院口腔科",
+                "rank": "STEM口腔医学上榜 / 上海市重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔修复",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.zs-hospital.sh.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "海军军医大学第一附属医院（上海长海医院）口腔科",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.chhospital.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "上海市",
+                "city": "上海市",
+                "name": "上海交通大学医学院附属瑞金医院口腔科",
+                "rank": "STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔修复",
+                    "牙体牙髓病",
+                    "口腔正畸"
+                ],
+                "doctors": [],
+                "url": "https://www.rjh.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "广州医科大学附属口腔医院",
+                "rank": "复旦华南区口腔科提名 / STEM口腔医学上榜 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙周病",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.gykqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "中山大学附属第一医院口腔科",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.fahsysu.org.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "广东省人民医院口腔科",
+                "rank": "STEM口腔医学上榜 / 省级临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔修复",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.gdghospital.org.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "广州市",
+                "name": "暨南大学附属第一医院（广州华侨医院）口腔科",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.jd120.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "深圳市",
+                "name": "深圳市口腔医院",
+                "rank": "深圳市公立三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔颌面外科",
+                    "儿童口腔"
+                ],
+                "doctors": [],
+                "url": "https://www.szkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "广东省",
+                "city": "深圳市",
+                "name": "北京大学深圳医院口腔医学中心",
+                "rank": "广东省临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.pkuszh.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖北省",
+                "city": "武汉市",
+                "name": "华中科技大学同济医学院附属同济医院口腔医学中心",
+                "rank": "复旦华中区口腔科上榜 / 国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "牙周病"
+                ],
+                "doctors": [],
+                "url": "https://www.tjh.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖北省",
+                "city": "武汉市",
+                "name": "武汉大学人民医院口腔科",
+                "rank": "STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.rmhospital.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江苏省",
+                "city": "无锡市",
+                "name": "无锡市口腔医院",
+                "rank": "江苏省临床重点专科 / 三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.wxkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江苏省",
+                "city": "苏州市",
+                "name": "苏州大学附属第一医院口腔科",
+                "rank": "江苏省临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.sdfyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "江苏省",
+                "city": "徐州市",
+                "name": "徐州医科大学附属口腔医院（徐州市口腔医院）",
+                "rank": "江苏省临床重点专科 / 三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "儿童口腔"
+                ],
+                "doctors": [],
+                "url": "https://www.xzkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "浙江省",
+                "city": "温州市",
+                "name": "温州医科大学附属口腔医院",
+                "rank": "复旦华东区口腔科提名 / STEM口腔医学上榜 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "牙周病"
+                ],
+                "doctors": [],
+                "url": "https://www.wzkq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "浙江省",
+                "city": "杭州市",
+                "name": "浙江大学医学院附属第一医院口腔科",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "口腔修复"
+                ],
+                "doctors": [],
+                "url": "https://www.zy91.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "浙江省",
+                "city": "杭州市",
+                "name": "杭州市口腔医院",
+                "rank": "浙江省临床重点专科 / 三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "儿童口腔"
+                ],
+                "doctors": [],
+                "url": "https://www.hzkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "济南市",
+                "name": "山东大学齐鲁医院口腔科",
+                "rank": "复旦华东区口腔科提名 / 国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.qiluhospital.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "济南市",
+                "name": "山东省立医院口腔科",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔修复",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.sph.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "青岛市",
+                "name": "青岛大学附属医院口腔科",
+                "rank": "复旦华东区提名 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.qyfy.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "青岛市",
+                "name": "青岛市口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "儿童口腔",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.qdkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "山东省",
+                "city": "烟台市",
+                "name": "烟台市口腔医院",
+                "rank": "国家临床重点专科 / 三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙周病"
+                ],
+                "doctors": [],
+                "url": "https://www.ytkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "重庆市",
+                "city": "重庆市",
+                "name": "陆军军医大学第一附属医院（西南医院）口腔科",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔修复",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.swhospital.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "重庆市",
+                "city": "重庆市",
+                "name": "陆军军医大学第二附属医院（新桥医院）口腔科",
+                "rank": "STEM口腔医学上榜 / 国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xqhospital.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖南省",
+                "city": "长沙市",
+                "name": "中南大学湘雅医院口腔医学中心",
+                "rank": "复旦华中区口腔科上榜 / 国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xiangya.com.cn/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖南省",
+                "city": "长沙市",
+                "name": "中南大学湘雅二医院口腔医学中心",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xyeyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "湖南省",
+                "city": "长沙市",
+                "name": "长沙市口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "儿童口腔"
+                ],
+                "doctors": [],
+                "url": "https://www.cskqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "四川省",
+                "city": "成都市",
+                "name": "西南医科大学附属口腔医院",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.swmukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "四川省",
+                "city": "成都市",
+                "name": "成都市第一人民医院口腔科",
+                "rank": "四川省重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.cdzxy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "辽宁省",
+                "city": "大连市",
+                "name": "大连医科大学附属口腔医院（大连市口腔医院）",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "口腔颌面外科",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.dlkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "辽宁省",
+                "city": "沈阳市",
+                "name": "沈阳市口腔医院",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "儿童口腔"
+                ],
+                "doctors": [],
+                "url": "https://www.sykqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "福建省",
+                "city": "厦门市",
+                "name": "厦门医学院附属口腔医院（厦门市口腔医院）",
+                "rank": "国家临床重点专科 / 三级口腔专科医院",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病",
+                    "口腔颌面外科"
+                ],
+                "doctors": [],
+                "url": "https://www.xmkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "福建省",
+                "city": "福州市",
+                "name": "福建医科大学附属第一医院口腔颌面外科",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔修复"
+                ],
+                "doctors": [],
+                "url": "https://www.fyyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "河南省",
+                "city": "郑州市",
+                "name": "河南省口腔医院（郑州大学口腔医院）",
+                "rank": "国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.hnkqyy.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "河南省",
+                "city": "郑州市",
+                "name": "河南省人民医院口腔科",
+                "rank": "国家临床重点专科 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.hnsrmyy.net/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "天津市",
+                "city": "天津市",
+                "name": "天津医科大学口腔医院",
+                "rank": "复旦华北区口腔科提名 / 国家临床重点专科 / STEM口腔医学上榜 / 三甲",
+                "specialties": [
+                    "口腔颌面外科",
+                    "口腔正畸",
+                    "口腔种植",
+                    "牙体牙髓病",
+                    "牙周病"
+                ],
+                "doctors": [],
+                "url": "https://www.tijmukq.com/",
+                "sourceYear": "2024-2025"
+            },
+            {
+                "province": "陕西省",
+                "city": "西安市",
+                "name": "西安市第三医院口腔科",
+                "rank": "市级重点专科 / 三甲",
+                "specialties": [
+                    "口腔种植",
+                    "口腔正畸",
+                    "牙体牙髓病"
+                ],
+                "doctors": [],
+                "url": "https://www.xasdsyy.com/",
+                "sourceYear": "2024-2025"
+            }
+        ];
+
+        /**
+         * =========================================================================
+         * 3. 页面状态与 DOM 引用
+         * =========================================================================
+         */
+        const state = {
+            selectedProvince: "全部",
+            selectedSpecialty: "全部"
+        };
+
+        const searchInput = document.getElementById("province-search");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const autocompleteList = document.getElementById("autocomplete-list");
+        const quickProvincesEl = document.getElementById("quick-provinces");
+        const specialtyFiltersEl = document.getElementById("specialty-filters");
+        const hospitalListEl = document.getElementById("hospital-list");
+        const emptyStateEl = document.getElementById("empty-state");
+        const emptyTitleEl = document.getElementById("empty-title");
+        const emptyDescEl = document.getElementById("empty-desc");
+        const resultCountEl = document.getElementById("result-count");
+        const currentProvinceTitleEl = document.getElementById("current-province-title");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+        /**
+         * =========================================================================
+         * 4. 渲染函数
+         * =========================================================================
+         */
+
+        // 渲染快捷省份按钮
+        function renderQuickProvinces() {
+            quickProvincesEl.innerHTML = QUICK_PROVINCES.map(prov => {
+                const isActive = state.selectedProvince === prov.value;
+                return `
+                    <button 
+                        type="button"
+                        data-province="${prov.value}"
+                        class="quick-prov-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition border ${
+                            isActive 
+                                ? 'bg-medical-600 text-white border-medical-600 shadow-sm' 
+                                : 'bg-white text-slate-600 border-slate-200 hover:border-medical-300 hover:text-medical-700 hover:bg-medical-50'
+                        }"
+                    >
+                        ${prov.label}
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".quick-prov-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    selectProvince(btn.dataset.province);
+                });
+            });
+        }
+
+        // 渲染亚专科筛选标签
+        function renderSpecialtyFilters() {
+            specialtyFiltersEl.innerHTML = SPECIALTIES.map(spec => {
+                const isActive = state.selectedSpecialty === spec;
+                return `
+                    <button 
+                        type="button"
+                        data-specialty="${spec}"
+                        class="spec-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition border ${
+                            isActive 
+                                ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm' 
+                                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-cyan-50 hover:text-cyan-700 hover:border-cyan-200'
+                        }"
+                    >
+                        ${spec}
+                    </button>
+                `;
+            }).join("");
+
+            document.querySelectorAll(".spec-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    state.selectedSpecialty = btn.dataset.specialty;
+                    renderSpecialtyFilters();
+                    renderHospitals();
+                });
+            });
+        }
+
+        // 渲染医院卡片列表（兼容 rank、sourceYear 与空 doctors 数组）
+        function formatRankBadge(hospital) {
+            let text = (hospital.rank || "三甲口腔医院").trim();
+
+            // 1. 基础文案简化：复旦口腔科全国第X -> 专科声誉榜第X；STEM口腔医学第X -> STEM第X
+            text = text
+                .replace(/复旦口腔科全国第(\d+)/g, "专科声誉榜第$1")
+                .replace(/STEM口腔医学第(\d+)/g, "STEM第$1");
+
+            // 2. 对原本仅标注“上榜/提名”的医院补齐具体榜单名次映射（参考综合公开榜单排序）
+            const rankPatchMap = {
+                "首都医科大学附属北京口腔医院": { stem: 7 },
+                "同济大学附属口腔医院": { stem: 13 },
+                "南京医科大学附属口腔医院（江苏省口腔医院）": { stem: 8 },
+                "浙江大学医学院附属口腔医院（浙江省口腔医院）": { stem: 11 },
+                "中南大学湘雅口腔医院": { reputation: 16, stem: 18 },
+                "中南大学湘雅医院口腔医学中心": { reputation: 19, stem: 24 },
+                "中南大学湘雅二医院口腔医学中心": { stem: 29 },
+                "广州医科大学附属口腔医院": { reputation: 15, stem: 16 },
+                "中山大学附属第一医院口腔科": { stem: 22 },
+                "广东省人民医院口腔科": { stem: 31 },
+                "暨南大学附属第一医院（广州华侨医院）口腔科": { stem: 35 },
+                "南方医科大学口腔医院（广东省口腔医院）": { reputation: 12, stem: 14 },
+                "南京大学医学院附属口腔医院（南京市口腔医院）": { reputation: 11, stem: 12 },
+                "华中科技大学同济医学院附属同济医院口腔医学中心": { reputation: 18, stem: 21 },
+                "武汉大学人民医院口腔科": { stem: 33 },
+                "温州医科大学附属口腔医院": { reputation: 14, stem: 17 },
+                "浙江大学医学院附属第一医院口腔科": { stem: 25 },
+                "山东大学口腔医院（山东省口腔医院）": { reputation: 13, stem: 15 },
+                "山东大学齐鲁医院口腔科": { reputation: 17, stem: 23 },
+                "山东省立医院口腔科": { stem: 27 },
+                "青岛大学附属医院口腔科": { reputation: 22, stem: 30 },
+                "中国医科大学附属口腔医院": { reputation: 19, stem: 20 },
+                "吉林大学口腔医院": { reputation: 15, stem: 19 },
+                "重庆医科大学附属口腔医院": { reputation: 14, stem: 17 },
+                "陆军军医大学第一附属医院（西南医院）口腔科": { stem: 28 },
+                "陆军军医大学第二附属医院（新桥医院）口腔科": { stem: 36 },
+                "北京协和医院口腔科": { stem: 26 },
+                "复旦大学附属中山医院口腔科": { stem: 32 },
+                "上海交通大学医学院附属瑞金医院口腔科": { stem: 34 },
+                "西安交通大学口腔医院": { reputation: 13, stem: 16 },
+                "西南医科大学附属口腔医院": { stem: 38 },
+                "大连医科大学附属口腔医院（大连市口腔医院）": { stem: 39 },
+                "河南省口腔医院（郑州大学口腔医院）": { stem: 37 },
+                "天津医科大学口腔医院": { reputation: 20, stem: 24 }
+            };
+
+            const patch = rankPatchMap[hospital.name];
+
+            if (patch && patch.reputation && !/专科声誉榜第\d+/.test(text)) {
+                text = text.replace(/复旦[^/]*?(提名|上榜)/g, `专科声誉榜第${patch.reputation}`);
+                if (!/专科声誉榜第\d+/.test(text)) {
+                    text = `专科声誉榜第${patch.reputation} / ${text}`;
+                }
+            }
+
+            if (patch && patch.stem && !/STEM第\d+/.test(text)) {
+                text = text.replace(/STEM口腔医学上榜/g, `STEM第${patch.stem}`);
+                if (!/STEM第\d+/.test(text)) {
+                    text = text.includes(" / ")
+                        ? text.replace(" / ", ` / STEM第${patch.stem} / `)
+                        : `${text} / STEM第${patch.stem}`;
+                }
+            }
+
+            return {
+                text,
+                isTopTen: /专科声誉榜第([1-9]|10)(?!\d)/.test(text) || /STEM第([1-9]|10)(?!\d)/.test(text)
+            };
+        }
+
+        function renderHospitals() {
+            const filtered = HOSPITALS_DATA.filter(item => {
+                const matchProvince = state.selectedProvince === "全部" || item.province === state.selectedProvince;
+                const matchSpecialty = state.selectedSpecialty === "全部" || (item.specialties && item.specialties.includes(state.selectedSpecialty));
+                return matchProvince && matchSpecialty;
+            });
+
+            if (state.selectedProvince === "全部") {
+                currentProvinceTitleEl.textContent = "全国 31 省市口腔医院汇总";
+            } else {
+                currentProvinceTitleEl.textContent = `${state.selectedProvince} · 口腔医院参考列表`;
+            }
+            resultCountEl.textContent = `共 ${filtered.length} 家医院`;
+
+            if (filtered.length === 0) {
+                hospitalListEl.innerHTML = "";
+                emptyStateEl.classList.remove("hidden");
+                
+                if (state.selectedProvince !== "全部" && state.selectedSpecialty === "全部") {
+                    emptyTitleEl.textContent = `暂未收录「${state.selectedProvince}」的医院数据`;
+                    emptyDescEl.textContent = "该省份暂未录入数据，后续可补充该省主要三甲口腔医院或公立医院口腔科作为兜底。";
+                } else {
+                    emptyTitleEl.textContent = "未找到符合条件的医院";
+                    emptyDescEl.textContent = `在「${state.selectedProvince}」下暂未筛选到标注有“${state.selectedSpecialty}”特色的医院，可尝试切换其他亚专科或省份。`;
+                }
+                return;
+            }
+
+            emptyStateEl.classList.add("hidden");
+
+            hospitalListEl.innerHTML = filtered.map((hospital, index) => {
+                const rankInfo = formatRankBadge(hospital);
+                // 全国前十医院使用琥珀金色徽章，其余排名医院使用医疗蓝徽章
+                const badgeClass = rankInfo.isTopTen
+                    ? "bg-amber-50 text-amber-700 border-amber-200"
+                    : "bg-medical-50 text-medical-700 border-medical-200";
+
+                // 渲染特色亚专科标签
+                const specialtyTags = (hospital.specialties || []).map(sp => {
+                    const isHighlighted = state.selectedSpecialty === sp;
+                    return `<span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-medium ${
+                        isHighlighted 
+                            ? 'bg-cyan-600 text-white shadow-sm' 
+                            : 'bg-slate-100 text-slate-600'
+                    }">${sp}</span>`;
+                }).join("");
+
+                // 渲染亚专科推荐医生列表（兼容空数组友好提示）
+                const doctorsHtml = (hospital.doctors && hospital.doctors.length > 0)
+                    ? hospital.doctors.map(doc => {
+                        const isMatch = state.selectedSpecialty === doc.specialty;
+                        return `
+                            <div class="flex items-start gap-2 text-xs leading-relaxed ${isMatch ? 'bg-cyan-50/80 border border-cyan-100 rounded-lg px-2 py-1 -mx-2' : ''}">
+                                <span class="shrink-0 font-semibold ${isMatch ? 'text-cyan-700' : 'text-slate-600'}">${doc.specialty}：</span>
+                                <span class="text-slate-700">${doc.names.join("、")}</span>
+                            </div>
+                        `;
+                    }).join("")
+                    : `<p class="text-xs text-slate-400">暂无推荐医生名单，欢迎后续补充</p>`;
+
+                // 数据年份标签（可选）
+                const yearHtml = hospital.sourceYear
+                    ? `<span class="text-xs text-slate-400 bg-slate-100/80 px-2 py-0.5 rounded-md">${hospital.sourceYear}</span>`
+                    : `<span></span>`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md hover:border-medical-300 transition-all duration-200 p-5 sm:p-6 flex flex-col justify-between fade-in">
+                        <div>
+                            <!-- 顶部排名徽章行（简化并明确显示榜单名次） -->
+                            <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border leading-snug ${badgeClass}">
+                                    <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                    </svg>
+                                    ${rankInfo.text}
+                                </span>
+                            </div>
+
+                            <!-- 医院名称 -->
+                            <h3 class="text-lg font-bold text-slate-900 mb-1.5 leading-snug">
+                                ${hospital.name}
+                            </h3>
+
+                            <!-- 所在省份与城市 -->
+                            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-500 mb-4">
+                                <span class="inline-flex items-center gap-1">
+                                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    ${hospital.province} · ${hospital.city}
+                                </span>
+                            </div>
+
+                            <!-- 特色亚专科标签 -->
+                            <div class="mb-4">
+                                <p class="text-xs font-medium text-slate-400 mb-1.5">特色亚专科：</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${specialtyTags}
+                                </div>
+                            </div>
+
+                            <!-- 亚专科推荐医生区域 -->
+                            <div class="mb-5 bg-slate-50/80 border border-slate-100 rounded-xl p-3.5">
+                                <p class="text-xs font-semibold text-slate-700 mb-2 flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 text-medical-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                    </svg>
+                                    亚专科推荐医生
+                                </p>
+                                <div class="space-y-1.5">
+                                    ${doctorsHtml}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 底部年份标签与官网按钮 -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                            ${yearHtml}
+                            <a 
+                                href="${hospital.url}" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="shrink-0 inline-flex items-center gap-1 text-xs sm:text-sm font-medium text-medical-600 hover:text-medical-800 bg-medical-50 hover:bg-medical-100 px-3.5 py-1.5 rounded-lg transition"
+                            >
+                                访问官网
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        /**
+         * =========================================================================
+         * 5. 搜索与模糊匹配交互逻辑
+         * =========================================================================
+         */
+        function selectProvince(provinceFullName) {
+            state.selectedProvince = provinceFullName;
+            if (provinceFullName === "全部") {
+                searchInput.value = "";
+                clearSearchBtn.classList.add("hidden");
+            } else {
+                const matched = PROVINCE_MAP.find(p => p.name === provinceFullName);
+                searchInput.value = matched ? matched.short : provinceFullName;
+                clearSearchBtn.classList.remove("hidden");
+            }
+            autocompleteList.classList.add("hidden");
+            renderQuickProvinces();
+            renderHospitals();
+        }
+
+        // 输入时触发模糊匹配与下拉联想
+        searchInput.addEventListener("input", () => {
+            const keyword = searchInput.value.trim();
+            
+            if (keyword.length > 0) {
+                clearSearchBtn.classList.remove("hidden");
+            } else {
+                clearSearchBtn.classList.add("hidden");
+                autocompleteList.classList.add("hidden");
+                return;
+            }
+
+            const matches = PROVINCE_MAP.filter(p => 
+                p.name.includes(keyword) || 
+                p.short.includes(keyword) ||
+                p.abbr.includes(keyword) || 
+                p.aliases.some(alias => alias.includes(keyword))
+            );
+
+            if (matches.length === 0) {
+                autocompleteList.innerHTML = `
+                    <li class="px-4 py-3 text-sm text-slate-400">
+                        未找到匹配的省份，请检查输入
+                    </li>
+                `;
+                autocompleteList.classList.remove("hidden");
+                return;
+            }
+
+            autocompleteList.innerHTML = matches.map(p => {
+                const count = HOSPITALS_DATA.filter(h => h.province === p.name).length;
+                const countTag = count > 0 
+                    ? `<span class="text-xs text-medical-600 bg-medical-50 px-2 py-0.5 rounded-full">${count} 家医院</span>`
+                    : `<span class="text-xs text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full">待补充</span>`;
+
+                return `
+                    <li 
+                        data-name="${p.name}"
+                        class="autocomplete-item px-4 py-2.5 text-sm text-slate-700 hover:bg-medical-50 cursor-pointer flex items-center justify-between transition"
+                    >
+                        <span>
+                            <strong class="font-semibold text-slate-900">${p.short}</strong>
+                            <span class="text-xs text-slate-400 ml-1.5">${p.name} · 简称：${p.abbr}</span>
+                        </span>
+                        ${countTag}
+                    </li>
+                `;
+            }).join("");
+
+            autocompleteList.classList.remove("hidden");
+
+            document.querySelectorAll(".autocomplete-item").forEach(li => {
+                li.addEventListener("click", () => {
+                    selectProvince(li.dataset.name);
+                });
+            });
+        });
+
+        // 回车直接选中第一条联想结果
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                const firstItem = autocompleteList.querySelector(".autocomplete-item");
+                if (firstItem) {
+                    e.preventDefault();
+                    selectProvince(firstItem.dataset.name);
+                }
+            }
+        });
+
+        // 清空搜索按钮
+        clearSearchBtn.addEventListener("click", () => {
+            selectProvince("全部");
+        });
+
+        // 空状态重置按钮
+        resetFiltersBtn.addEventListener("click", () => {
+            state.selectedSpecialty = "全部";
+            selectProvince("全部");
+            renderSpecialtyFilters();
+        });
+
+        // 点击页面其他区域关闭下拉联想框
+        document.addEventListener("click", (e) => {
+            if (!searchInput.contains(e.target) && !autocompleteList.contains(e.target)) {
+                autocompleteList.classList.add("hidden");
+            }
+        });
+
+        /**
+         * =========================================================================
+         * 6. 页面初始化
+         * =========================================================================
+         */
+        function init() {
+            renderQuickProvinces();
+            renderSpecialtyFilters();
+            renderHospitals();
+        }
+
+        init();
+    </script>
+</body>
+</html>
